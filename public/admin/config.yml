@@ -1,0 +1,21 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images"
+public_folder: "/images"
+
+collections:
+  - name: "cases"
+    label: "Портфолио / Кейсы"
+    folder: "src/content/cases"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Название работы", name: "title", widget: "string" }
+      - { label: "Категория", name: "category", widget: "select", options: ["Шевроны", "Вышивка на одежде", "Именная вышивка", "Вышивка на аксессуарах", "Интерьерная вышивка"] }
+      - { label: "Фотография", name: "image", widget: "image" }
+      - { label: "Описание", name: "description", widget: "text" }
+      - { label: "Цена (если фиксированная)", name: "price", widget: "string", required: false }
+      - { label: "Порядок показа", name: "order", widget: "number", default: 0 }
+      - { label: "Показать на главной", name: "featured", widget: "boolean", default: true }

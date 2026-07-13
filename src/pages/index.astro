@@ -1,17 +1,21 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Cases from '../components/Cases.astro';
+import Form from '../components/Form.astro';
 
+const caseModules = import.meta.glob('../content/cases/*.md', { eager: true });
+
+const cases = Object.values(caseModules)
+  .map((mod: any) => ({ ...mod.frontmatter }))
+  .sort((a: any, b: any) => {
+    if (a.featured !== b.featured) return b.featured ? 1 : -1;
+    return (a.order || 0) - (b.order || 0);
+  });
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Портфолио" description="Вышивка на одежде, шевроны и аксессуарах.">
+  <Hero />
+  <Cases cases={cases} />
+  <Form />
+</BaseLayout>

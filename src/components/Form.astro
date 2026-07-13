@@ -1,0 +1,81 @@
+<section class="form-section" id="contact">
+  <div class="container">
+    <div class="form-section__grid">
+      <div class="form-section__info">
+        <span class="form-section__tag">Связь</span>
+        <h2 class="form-section__title">Обсудим<br />ваш заказ</h2>
+        <p class="form-section__text">
+          Расскажите, что хотите вышить — я сориентирую по стоимости и срокам.
+          Обычно отвечаю в течение 2-3 часов.
+        </p>
+        <div class="form-section__contacts">
+          <a href="https://t.me/vishivka_marina_m" class="form-section__contact" target="_blank">
+            <span>📱</span> Telegram @vishivka_marina_m
+          </a>
+        </div>
+      </div>
+
+      <div class="form-section__form">
+        <form 
+          name="order" 
+          method="POST" 
+          data-netlify="true" 
+          netlify-honeypot="bot-field"
+          action="/.netlify/functions/telegram-notify"
+        >
+          <input type="hidden" name="form-name" value="order" />
+          <p hidden><label>Не заполняйте: <input name="bot-field" /></label></p>
+
+          <div class="field">
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" placeholder="Анна" required />
+          </div>
+
+          <div class="field">
+            <label for="contact">Telegram или телефон</label>
+            <input type="text" id="contact" name="contact" placeholder="@username или +7..." required />
+          </div>
+
+          <div class="field">
+            <label for="category">Что интересует?</label>
+            <select id="category" name="category">
+              <option value="">Выберите категорию</option>
+              <option>Шевроны</option>
+              <option>Вышивка на одежде</option>
+              <option>Именная вышивка</option>
+              <option>Вышивка на аксессуарах</option>
+              <option>Интерьерная вышивка</option>
+              <option>Другое</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Описание заказа</label>
+            <textarea id="message" name="message" rows="4" placeholder="Например: хочу вышить котика на худи..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+          <p style="font-size:12px;color:#a89880;text-align:center;margin-top:16px;">
+            Нажимая кнопку, вы соглашаетесь на обработку данных.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .form-section { padding: 80px 0; background: #fdfcf9; }
+  .form-section__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .form-section__tag { display: inline-block; background: #e8dfd5; color: #5c4a3a; padding: 6px 16px; border-radius: 20px; font-size: 14px; margin-bottom: 16px; }
+  .form-section__title { font-family: 'Playfair Display', serif; font-size: 42px; color: #2c2416; margin-bottom: 16px; line-height: 1.2; }
+  .form-section__text { color: #6b5e4f; font-size: 16px; line-height: 1.6; margin-bottom: 24px; }
+  .form-section__contact { display: inline-flex; align-items: center; gap: 8px; color: #5c4a3a; text-decoration: none; font-weight: 500; padding: 12px 20px; border: 1px solid #d4c8b8; border-radius: 12px; transition: all 0.3s; }
+  .form-section__contact:hover { background: #f5f0ea; }
+  .form-section__form { background: #fff; padding: 40px; border-radius: 20px; border: 1px solid #f0ebe4; }
+  .field { margin-bottom: 20px; }
+  .field label { display: block; font-size: 14px; font-weight: 500; color: #2c2416; margin-bottom: 6px; }
+  .field input, .field select, .field textarea { width: 100%; padding: 14px 16px; border: 1px solid #e0d9cf; border-radius: 12px; font-size: 15px; font-family: 'Inter', sans-serif; background: #fdfcf9; box-sizing: border-box; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #b8804a; background: #fff; }
+  @media (max-width: 768px) { .form-section__grid { grid-template-columns: 1fr; } .form-section__title { font-size: 30px; } .form-section__form { padding: 24px; } }
+</style>

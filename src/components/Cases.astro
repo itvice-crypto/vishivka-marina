@@ -1,0 +1,60 @@
+---
+import CaseCard from './CaseCard.astro';
+
+const { cases } = Astro.props;
+const categories = [...new Set(cases.map(c => c.category))];
+---
+
+<section class="cases" id="cases">
+  <div class="container">
+    <div class="cases__header">
+      <span class="cases__tag">Портфолио</span>
+      <h2 class="cases__title">Мои работы</h2>
+      <p class="cases__subtitle">
+        Каждое изделие создаётся вручную. Выберите категорию или вдохновитесь примерами.
+      </p>
+    </div>
+
+    <div class="cases__tabs">
+      <button class="cases__tab cases__tab--active" data-category="all">Все работы</button>
+      {categories.map(cat => (
+        <button class="cases__tab" data-category={cat}>{cat}</button>
+      ))}
+    </div>
+
+    <div class="cases__grid" id="casesGrid">
+      {cases.map(item => (
+        <div class="cases__item" data-category={item.category}>
+          <CaseCard case={item} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.cases__tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const category = tab.dataset.category;
+      document.querySelectorAll('.cases__tab').forEach(t => t.classList.remove('cases__tab--active'));
+      tab.classList.add('cases__tab--active');
+      document.querySelectorAll('.cases__item').forEach(item => {
+        item.style.display = (category === 'all' || item.dataset.category === category) ? 'block' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  .cases { padding: 80px 0; background: #fff; }
+  .cases__header { text-align: center; margin-bottom: 48px; }
+  .cases__tag { display: inline-block; background: #e8dfd5; color: #5c4a3a; padding: 6px 16px; border-radius: 20px; font-size: 14px; margin-bottom: 16px; }
+  .cases__title { font-family: 'Playfair Display', serif; font-size: 42px; color: #2c2416; margin-bottom: 12px; }
+  .cases__subtitle { color: #6b5e4f; font-size: 16px; max-width: 500px; margin: 0 auto; }
+  .cases__tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+  .cases__tab { padding: 10px 20px; border: 1px solid #d4c8b8; border-radius: 25px; background: transparent; color: #5c4a3a; cursor: pointer; font-size: 14px; transition: all 0.3s; font-family: 'Inter', sans-serif; }
+  .cases__tab:hover { background: #f5f0ea; }
+  .cases__tab--active { background: #b8804a; color: #fff; border-color: #b8804a; }
+  .cases__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+  @media (max-width: 768px) { .cases__title { font-size: 30px; } .cases__grid { grid-template-columns: 1fr; } }
+</style>
